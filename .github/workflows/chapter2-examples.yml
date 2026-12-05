@@ -1,0 +1,49 @@
+name: Chapter 2 examples
+
+# Re-run the examples I've worked through so I can trust they still work
+# when I come back to this repo after a break.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  mnmcount-python:
+    name: Example 2-1 (mnmcount.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install PySpark
+        run: pip install pyspark==4.1.1
+
+      - name: Run on the 9-row dataset
+        run: |
+          set -o pipefail
+          spark-submit doug/chapter2/py/src/mnmcount.py \
+            doug/databricks-datasets/learning-spark-v2/mnm_dataset.9.csv \
+            | tee out-9.txt
+          grep -F "Total Rows = 9" out-9.txt
+          grep -F "|CA   |Yellow|1    |" out-9.txt
+
+      - name: Run on the full dataset
+        run: |
+          set -o pipefail
+          spark-submit doug/chapter2/py/src/mnmcount.py \
+            databricks-datasets/learning-spark-v2/mnm_dataset.csv \
+            | tee out-full.txt
+          grep -F "Total Rows = 60" out-full.txt
+          grep -F "|CA   |Yellow|1807 |" out-full.txt
