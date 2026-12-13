@@ -13,7 +13,9 @@ on:
 jobs:
   mnmcount-python:
     name: Example 2-1 (mnmcount.py)
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: setup-python has no Python 3.8 (see .python-version)
+    # builds for Ubuntu 26.04 and later; 24.04 has 3.8.18.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
