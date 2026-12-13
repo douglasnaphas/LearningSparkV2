@@ -64,7 +64,7 @@ jobs:
             doug/databricks-datasets/learning-spark-v2/mnm_dataset.9.csv \
             | tee out-scala-9.txt
           grep -F "Total Rows = 9" out-scala-9.txt
-          grep -F "|CA   |Yellow|1    |" out-scala-9.txt
+          grep -F "|   CA|Yellow|    1|" out-scala-9.txt
 
       - name: Run the Scala example on the full dataset
         run: |
@@ -74,4 +74,4 @@ jobs:
             databricks-datasets/learning-spark-v2/mnm_dataset.csv \
             | tee out-scala-full.txt
           grep -F "Total Rows = 60" out-scala-full.txt
-          grep -F "|CA   |Yellow|1807 |" out-scala-full.txt
+          grep -F "|   CA|Yellow| 1807|" out-scala-full.txt
