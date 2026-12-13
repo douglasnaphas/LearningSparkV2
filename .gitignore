@@ -74,7 +74,7 @@ target/
 .ipynb_checkpoints
 
 # pyenv
-.python-version
+# (Not ignored: .python-version pins the Python the book was written for.)
 
 # celery beat schedule file
 celerybeat-schedule
@@ -105,3 +105,8 @@ venv.bak/
 .mypy_cache/
 
 .DS_Store
+
+# Scala tooling (sbt BSP, Metals, scala-cli)
+.bsp/
+.metals/
+.scala-build/

@@ -21,14 +21,14 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version-file: .java-version
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version-file: .python-version
 
       - name: Install PySpark
-        run: pip install pyspark==4.1.1
+        run: pip install -r doug/requirements.txt
 
       - name: Run on the 9-row dataset
         run: |
