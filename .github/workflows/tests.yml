@@ -1,0 +1,36 @@
+name: Tests
+
+# Runs the pytest suite under doug/ with the same command used locally:
+#   pip install -r doug/requirements.txt && pytest
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  pytest:
+    name: pytest
+    # Not ubuntu-latest: setup-python has no Python 3.8 (see .python-version)
+    # builds for Ubuntu 26.04 and later; 24.04 has 3.8.18.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version-file: .java-version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Install dependencies
+        run: pip install -r doug/requirements.txt
+
+      - name: Run tests
+        run: pytest
