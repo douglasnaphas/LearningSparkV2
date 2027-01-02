@@ -1,3 +1,4 @@
 pyspark==3.0.3
 # Last pytest release that supports Python 3.8 (see .python-version).
 pytest==8.3.5
+psutil==7.2.2
